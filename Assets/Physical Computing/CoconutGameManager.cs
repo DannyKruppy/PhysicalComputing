@@ -2,18 +2,22 @@ using UnityEngine;
 
 public class CoconutGameManager : MonoBehaviour
 {
+    private const float SPAWN_RADIUS = 5f;
+    private const float SPAWN_HEIGHT = 5f;
+
     [Header("References")]
     [SerializeField] private GameObject duck;
     [SerializeField] private GameObject bomb;
 
-    private const float SPAWN_RADIUS = 5f;
-    private const float SPAWN_HEIGHT = 5f;
+    [Header("Parameters")]
+    [SerializeField, Tooltip("Time in seconds.")] private float gameDuration = 120f;
 
     [Header("Debug")]
     private float waveSpawnCooldown = 15f;
     [SerializeField] private float currentWaveCooldown;
     private int startingLife = 3;
     private int currentLife;
+    private int points;
 
     private void Awake()
     {
@@ -23,6 +27,11 @@ public class CoconutGameManager : MonoBehaviour
 
     void Update()
     {
+        if(Time.timeSinceLevelLoad > gameDuration)
+        {
+            //end game
+        }
+
         currentWaveCooldown -= Time.deltaTime;
 
         if (currentWaveCooldown <= 0)
@@ -41,6 +50,11 @@ public class CoconutGameManager : MonoBehaviour
     public void LoseLife()
     {
         currentLife -= 1;
-        //end game if lives = 0 or less
+        //end game
+    }
+
+    public void GetPoint()
+    {
+        points += 1;
     }
 }
