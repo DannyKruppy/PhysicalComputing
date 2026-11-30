@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 5077202fa40c45244ba1a6cd4dee8ea4
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - duck: {fileID: 8318877288305635084, guid: 96d1d770d1bc6084da3106718b4cb6f1, type: 3}
+  - bomb: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
